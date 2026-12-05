@@ -535,7 +535,7 @@ function customerQuote(quote,client,issued,expires,shortClient="") {
     officeGift:quote.officeGift,
     gross:[quote.original[4],quote.later[0]],
     reductions:[
-      [serviceDiscountLabel(quote),-quote.first[1],-quote.later[1]],
+      [serviceDiscountLabel(quote),-quote.first[1],],
       ["Giảm phí khởi tạo & đào tạo",quote.original[2]+quote.original[3]-quote.first[2]-quote.first[3],0],
     ].filter(([,initial,renewal])=>initial || renewal),
     totals:quote.first.slice(4).map((amount,index)=>[amount,quote.later[index+4]]),
